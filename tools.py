@@ -14,3 +14,12 @@ def affordable_trips(budget: int, people: int) -> str:
     found = [f"{place}: R{cost * people} for {people} (made-up)"
              for place, cost in TRIPS.items() if cost * people <= budget]
     return "\n".join(found) or "No trips fit this budget."
+
+@tool
+def randfontein_joburg_fare(people: int) -> str:
+    """Gets the return taxi fare between Randfontein and Johannesburg.
+
+    Args:
+        people: Number of people travelling.
+    """
+    return f"R{35 * people} return for {people} (user-reported, Nov 2026)"
