@@ -14,4 +14,5 @@ agent = CodeAgent(
 agent.run("2 people from Randfontein, 2 days, no car, R2000 total. "
           "Which trips fit, and what is the return taxi fare to Johannesburg? "
           "Trip prices are made-up, the fare is user-reported. "
-          "Don't add them together.")
+                    "Don't add them together. "
+          "Answer in short sentences, not a dictionary.")
