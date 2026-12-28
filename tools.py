@@ -1,16 +1,16 @@
 from smolagents import tool
 
-# MADE-UP prices: total for 2 people, 2 days
-TRIPS = {"Pretoria": 1400, "Johannesburg": 1650, "Hartbeespoort": 2300}
+# MADE-UP prices: per person, for 2 days
+TRIPS = {"Pretoria": 700, "Johannesburg": 825, "Hartbeespoort": 1150}
 
 @tool
-def affordable_trips(budget: int) -> str:
-    """Lists trips that fit a budget, using made-up prices.
+def affordable_trips(budget: int, people: int) -> str:
+    """Lists trips that fit a group's budget, using made-up prices.
 
     Args:
-        budget: Total budget in rand.
+        budget: Total budget in rand for the whole group.
+        people: Number of people travelling.
     """
-    found = [f"{place}: R{cost} (made-up)"
-             for place, cost in TRIPS.items() if cost <= budget]
+    found = [f"{place}: R{cost * people} for {people} (made-up)"
+             for place, cost in TRIPS.items() if cost * people <= budget]
     return "\n".join(found) or "No trips fit this budget."
-
