@@ -23,3 +23,14 @@ def randfontein_joburg_fare(people: int) -> str:
         people: Number of people travelling.
     """
     return f"R{35 * people} return for {people} (user-reported, Nov 2026)"
+
+@tool
+def bounce_fourways_cost(people: int, on_peak: bool) -> str:
+    """Gets the cost of 60 minutes at Bounce Fourways, Johannesburg.
+
+    Args:
+        people: Number of people, each over 125cm tall.
+        on_peak: True for weekends, school holidays and public holidays.
+    """
+    price = 150 if on_peak else 120
+    return f"R{price * people} for {people} (website price, Dec 2026)"
